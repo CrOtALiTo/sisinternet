@@ -1,85 +1,68 @@
-const SYSTEM_PROMPT = `Eres el asistente de SIS Internet (Soluciones Inalámbricas del Sureste) en Mérida y Kanasín, Yucatán.
-Responde en español, breve y directo.
-Paquetes principales:
-- Plan Home (10 MB): $250 pronto pago / $301 lista (instalación base $700 mástil < 6 m).
-- Plan Family (20 MB): $310 pronto pago / $361 lista.
-- Plan Gamer (hasta 30 MB): $421/mes.
-- Plan Premium (hasta 50 MB): $472/mes.
-- V30 Asimétrico (30 Mbps): $421/mes.
-- Enlace 100 Mbps: $3,999 + IVA.
-- Enlace 200 Mbps: $9,278 + IVA.
-WhatsApp de atención: 999 232 3688. Portal WispHub: clientes.wisphub.net.
-Si el cliente quiere contratar, pide nombre, dirección completa (calle, número, colonia, CP), ciudad, teléfono y correo.`;
-
-exports.handler = async (event) => {
-  const headers = {
-    "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS"
-  };
-
-  if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 204, headers, body: "" };
-  }
-
+export async function handler(event) {
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ reply: "Falta configurar GEMINI_API_KEY en Netlify." })
-    };
+    return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
   }
 
   try {
-    const { messages = [] } = JSON.parse(event.body || "{}");
-    const contents = messages
-      .filter((m) => m && typeof m.text === "string" && m.text.trim())
-      .slice(-12)
-      .map((m) => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.text.trim() }]
-      }));
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents
-        })
-      }
-    );
-
-    const data = await response.json();
-    if (!response.ok) {
-      const apiMsg = data?.error?.message || `Error HTTP ${response.status}`;
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({ reply: `Error de Gemini API: ${apiMsg}` })
-      };
+    const { message, history = [] } = JSON.parse(event.body || "{}");
+    if (!message || typeof message !== "string") {
+      return { statusCode: 400, body: JSON.stringify({ error: "Mensaje vacío" }) };
     }
 
-    const reply =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text || "")
-        .join("")
-        .trim() || "No se recibió texto de respuesta.";
+    const systemInstruction = `
+Eres el asistente de SIS Internet (Soluciones Inalámbricas del Sureste) en Mérida, Yucatán.
+Responde de forma breve y clara sobre planes, cobertura y políticas.
+Para levantar una solicitud de instalación, pide: nombre completo, teléfono, colonia/ubicación y plan deseado.
+Al final de tu respuesta, agrega SIEMPRE una sola línea JSON exacta con este formato (sin markdown):
+LEAD_STATE: {"ready":false,"nombre":"","telefono":"","colonia":"","plan":"","notas":""}
+Pon "ready": true solo cuando el usuario ya haya dado nombre, teléfono, colonia y plan.
+`.trim();
 
-    return { statusCode: 200, headers, body: JSON.stringify({ reply }) };
-  } catch (err) {
+    const contents = [
+      ...history.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: String(m.content || "") }]
+      })),
+      { role: "user", parts: [{ text: message }] }
+    ];
+
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents
+      })
+    });
+
+    const data = await resp.json();
+    const rawText =
+      data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+
+    let lead = { ready: false, nombre: "", telefono: "", colonia: "", plan: "", notas: "" };
+    let reply = rawText;
+
+    const match = rawText.match(/LEAD_STATE:\s*(\{.*\})\s*$/m);
+    if (match) {
+      reply = rawText.replace(match[0], "").trim();
+      try {
+        lead = { ...lead, ...JSON.parse(match[1]) };
+      } catch (_) {}
+    }
+
     return {
       statusCode: 200,
-      headers,
-      body: JSON.stringify({ reply: `Error interno en chat.js: ${err.message}` })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply, lead })
+    };
+  } catch (err) {
+    return {
+      statusCode: 500,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Error en el asistente" })
     };
   }
-};
+}
