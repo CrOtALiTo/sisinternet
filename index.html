@@ -715,4 +715,499 @@
       <div class="logo-circle">
         <img src="netlify/functions/FB_IMG_1791194521533.jpg" alt="Logo SiS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
         <svg viewBox="0 0 100 100" style="display:none; width:100%; height:100%;">
-          <circle c
+          <circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#0056d6" stroke-width="4"/>
+          <path d="M22 30 C10 42, 10 58, 22 70 M78 30 C90 42, 90 58, 78 70" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <text x="50" y="60" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="#0056d6">SiS</text>
+        </svg>
+      </div>
+      <div>
+        <strong>SIS Internet</strong>
+        <span>Soluciones Inalámbricas</span>
+      </div>
+    </div>
+
+    <nav class="flash-nav">
+      <button class="flash-btn" onclick="goSection('homeView','inicio')">🏠 Inicio</button>
+      <button class="flash-btn" onclick="goSection('homeView','paquetes')">📶 Paquetes</button>
+      <button class="flash-btn" onclick="goSection('homeView','solicitar')">🤖 Solicitar instalación</button>
+      <button class="flash-btn" onclick="goSection('homeView','infraestructura')">📡 Infraestructura RF</button>
+      <button class="flash-btn" onclick="goSection('homeView','portal')">🔐 Portal WispHub</button>
+      <button class="flash-btn" onclick="switchView('sloganView')">🎯 Slogan y Metas</button>
+      <button class="flash-btn" onclick="switchView('coverageView')">🗺️ Zonas de Cobertura</button>
+      <a class="flash-btn fb-link" href="https://www.facebook.com/sistelcoms" target="_blank" rel="noopener noreferrer">f &nbsp;Facebook de SiS</a>
+      <a class="flash-btn wa-link" href="https://wa.me/529992323688?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20SIS%20Internet." target="_blank" rel="noopener noreferrer">💬 WhatsApp 999 232 3688</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div id="homeView" class="page-view active">
+      <section class="hero" id="inicio">
+        <div class="logo-circle">
+          <img src="netlify/functions/FB_IMG_1791194521533.jpg" alt="Soluciones Inalámbricas del Sureste" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 100 100" style="display:none; width:100%; height:100%;">
+            <circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#0056d6" stroke-width="4"/>
+            <path d="M22 30 C10 42, 10 58, 22 70 M78 30 C90 42, 90 58, 78 70" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <text x="50" y="60" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="#0056d6">SiS</text>
+          </svg>
+        </div>
+        <span class="hero-pill">📡 Mérida y Kanasín, Yucatán</span>
+        <h1>Soluciones Inalámbricas <span>del Sureste</span></h1>
+        <p>Conectando vidas en lugares inaccesibles mediante enlaces inalámbricos estables, torres propias y atención local directa.</p>
+        <div class="btn-row">
+          <button class="btn btn-cyan" onclick="goSection('homeView','solicitar')">🤖 Solicitar instalación</button>
+          <button class="btn btn-ghost" onclick="goSection('homeView','paquetes')">Ver paquetes</button>
+          <button class="btn btn-ghost" onclick="switchView('coverageView')">Zonas de cobertura</button>
+          <button class="btn btn-ghost" onclick="switchView('sloganView')">Slogan y metas</button>
+        </div>
+      </section>
+
+      <section class="block" id="paquetes">
+        <div class="section-head">
+          <h2>Paquetes de Internet</h2>
+          <p>Toca cualquier paquete para ver detalles y contratarlo al instante</p>
+        </div>
+
+        <div class="mich-wrap">
+          <div class="mich-photo-box">
+            <div class="mich-circle">
+              <img id="michImg" src="netlify/functions/FB_IMG_1741978300705.jpg" alt="La Mich" onerror="this.style.display='none'; document.getElementById('michFallback').style.display='block';" />
+              <svg id="michFallback" viewBox="0 0 200 200" style="display:none; width:100%; height:100%;">
+                <rect width="200" height="200" fill="#0f172a"/>
+                <polygon points="58,76 48,26 90,62" fill="#0a0a0c"/>
+                <polygon points="142,76 152,26 110,62" fill="#0a0a0c"/>
+                <circle cx="100" cy="100" r="46" fill="#0a0a0c"/>
+                <circle cx="82" cy="94" r="9" fill="#facc15"/>
+                <circle cx="118" cy="94" r="9" fill="#facc15"/>
+                <circle cx="82" cy="94" r="4" fill="#000"/>
+                <circle cx="118" cy="94" r="4" fill="#000"/>
+                <rect x="64" y="138" width="72" height="14" rx="7" fill="#facc15"/>
+                <circle cx="100" cy="156" r="8" fill="#eab308"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mich-bubble">
+            <strong>🐾 La Mich te señala:</strong>
+            <p id="michText">¡Hola! Selecciona cualquiera de nuestros paquetes residenciales o empresariales aquí abajo y te muestro precios, instalación y cómo pedirlo directo por WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="plans-grid">
+          <button class="plan-card" onmouseover="pointMich('home')" onclick="openPlan('home')">
+            <span class="plan-tag">Residencial</span>
+            <h3>Plan Home</h3>
+            <div class="plan-speed">10 MB</div>
+            <div class="plan-price">$250 pronto pago / $301 lista</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('family')" onclick="openPlan('family')">
+            <span class="plan-tag">Más solicitado</span>
+            <h3>Plan Family</h3>
+            <div class="plan-speed">20 MB</div>
+            <div class="plan-price">$310 pronto pago / $361 lista</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('gamer')" onclick="openPlan('gamer')">
+            <span class="plan-tag">Alta demanda</span>
+            <h3>Plan Gamer</h3>
+            <div class="plan-speed">Hasta 30 MB</div>
+            <div class="plan-price">$421 / mes</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('premium')" onclick="openPlan('premium')">
+            <span class="plan-tag">Máxima velocidad</span>
+            <h3>Plan Premium</h3>
+            <div class="plan-speed">Hasta 50 MB</div>
+            <div class="plan-price">$472 / mes</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('v30')" onclick="openPlan('v30')">
+            <span class="plan-tag">Negocios</span>
+            <h3>V30 Asimétrico</h3>
+            <div class="plan-speed">30 Mbps</div>
+            <div class="plan-price">$421 / mes</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('emp100')" onclick="openPlan('emp100')">
+            <span class="plan-tag">Empresarial</span>
+            <h3>Enlace 100 Mbps</h3>
+            <div class="plan-speed">100 Mbps</div>
+            <div class="plan-price">$3,999 + IVA</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+          <button class="plan-card" onmouseover="pointMich('ded200')" onclick="openPlan('ded200')">
+            <span class="plan-tag">Dedicado</span>
+            <h3>Enlace 200 Mbps</h3>
+            <div class="plan-speed">200 Mbps</div>
+            <div class="plan-price">$9,278 + IVA</div>
+            <div class="plan-hint">Toca para detalles →</div>
+          </button>
+        </div>
+      </section>
+
+      <section class="block" id="solicitar">
+        <div class="section-head">
+          <h2>Solicitar instalación</h2>
+          <p>Resuelve tus dudas con nuestro asistente IA y envía tu solicitud directo a WhatsApp Business</p>
+        </div>
+
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="logo-circle">
+              <img src="netlify/functions/FB_IMG_1791194521533.jpg" alt="SiS" onerror="this.style.display='none';" />
+            </div>
+            <div>
+              <strong>Asistente IA • SIS Internet</strong>
+              <span>● En línea</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="chat-quick">
+            <button class="chip-btn" onclick="sendQuick('Quiero solicitar instalación')">Quiero instalar</button>
+            <button class="chip-btn" onclick="sendQuick('¿Cuánto cuestan los paquetes?')">Precios</button>
+            <button class="chip-btn" onclick="sendQuick('¿Tienen cobertura en mi colonia?')">Cobertura</button>
+            <button class="chip-btn" onclick="sendQuick('¿Cómo puedo pagar?')">Cuentas de pago</button>
+          </div>
+
+          <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+            <input type="text" id="chatInput" placeholder="Escribe tus datos o cualquier duda..." autocomplete="off" />
+            <button type="submit" class="btn btn-cyan" id="chatSendBtn">Enviar</button>
+          </form>
+
+          <div class="chat-actions-bottom">
+            <button type="button" class="btn btn-wa" onclick="sendLogToWhatsApp()">📲 Enviar solicitud por WhatsApp</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="infraestructura">
+        <div class="section-head">
+          <h2>Infraestructura RF y Torres</h2>
+          <p>Red inalámbrica robusta con enlaces punto a punto y multipunto</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <div class="img-frame">
+              <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" alt="Red inalámbrica" />
+            </div>
+            <div class="cap"><strong>Distribución RF</strong>Enlaces dedicados y monitoreo continuo de señal.</div>
+          </div>
+          <div class="gallery-card">
+            <div class="img-frame">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Soporte técnico" />
+            </div>
+            <div class="cap"><strong>Atención Local</strong>Instalación y soporte directo en Mérida y Kanasín.</div>
+          </div>
+          <div class="gallery-card">
+            <div class="img-frame">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Conectividad regional" />
+            </div>
+            <div class="cap"><strong>Cobertura Sureste</strong>Llevando conectividad donde otras redes no llegan.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="portal">
+        <div class="section-head">
+          <h2>Panel de Usuario WispHub</h2>
+          <p>Consulta tus facturas, reportes de pago y estado del servicio</p>
+        </div>
+        <div class="portal-card">
+          <form onsubmit="handleWispHub(event)">
+            <div class="form-group">
+              <label for="whUser">Usuario</label>
+              <input type="text" id="whUser" placeholder="Ingresa tu usuario WispHub" required />
+            </div>
+            <div class="form-group">
+              <label for="whPass">Contraseña</label>
+              <div class="input-wrap">
+                <input type="password" id="whPass" placeholder="Ingresa tu contraseña" required />
+                <button type="button" class="toggle-pass" onclick="togglePass()">Mostrar</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-cyan" style="width:100%;">Entrar al portal WispHub</button>
+          </form>
+          <p id="whStatus" style="margin-top:12px; font-size:0.84rem; text-align:center; color:#bae6fd;"></p>
+          <p style="margin-top:10px; font-size:0.78rem; text-align:center; color:var(--muted);">
+            Acceso directo: <a href="https://clientes.wisphub.net/" target="_blank" rel="noopener" style="color:var(--cyan);">clientes.wisphub.net</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div id="sloganView" class="page-view">
+      <section class="hero">
+        <span class="hero-pill">🎯 Nuestra Visión</span>
+        <h1>“Conectando vidas en <span>lugares inaccesibles</span>”</h1>
+        <p>En Soluciones Inalámbricas del Sureste trabajamos todos los días para llevar internet estable a familias, estudiantes y negocios en zonas donde las redes tradicionales no llegan.</p>
+        <div class="btn-row">
+          <button class="btn btn-cyan" onclick="switchView('homeView')">← Volver al inicio</button>
+          <button class="btn btn-ghost" onclick="switchView('coverageView')">Ver zonas de cobertura</button>
+        </div>
+      </section>
+      <section class="block">
+        <div class="plans-grid">
+          <div class="plan-card" style="cursor:default;">
+            <span class="plan-tag">Meta 1</span>
+            <h3>Cobertura real</h3>
+            <p style="color:var(--muted); font-size:0.9rem; line-height:1.6;">Expandir torres y enlaces de alta capacidad hacia fraccionamientos y comisarías en crecimiento.</p>
+          </div>
+          <div class="plan-card" style="cursor:default;">
+            <span class="plan-tag">Meta 2</span>
+            <h3>Estabilidad RF</h3>
+            <p style="color:var(--muted); font-size:0.9rem; line-height:1.6;">Mantener infraestructura limpia y bien calibrada para brindar servicio confiable.</p>
+          </div>
+          <div class="plan-card" style="cursor:default;">
+            <span class="plan-tag">Meta 3</span>
+            <h3>Atención cercana</h3>
+            <p style="color:var(--muted); font-size:0.9rem; line-height:1.6;">Trato directo, honesto y rápido por WhatsApp y soporte técnico local.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="coverageView" class="page-view">
+      <section class="hero" style="padding-bottom:28px;">
+        <span class="hero-pill">🗺️ Mapa Interactivo</span>
+        <h1>Zonas de <span>Cobertura</span></h1>
+        <p>Explora las 11 zonas principales con presencia de señal en Mérida y Kanasín (sujeto a línea de vista).</p>
+        <div class="btn-row">
+          <button class="btn btn-cyan" onclick="switchView('homeView')">← Volver al inicio</button>
+          <a class="btn btn-wa" href="https://wa.me/529992323688?text=Hola%2C%20quiero%20validar%20cobertura%20en%20mi%20domicilio." target="_blank" rel="noopener">Validar mi domicilio</a>
+        </div>
+      </section>
+      <section class="block">
+        <div id="coverageMap"></div>
+        <div class="zone-list" id="zoneList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>© 2026 Soluciones Inalámbricas del Sureste</strong></p>
+    <p>
+      WhatsApp: <a href="https://wa.me/529992323688" target="_blank" rel="noopener">999 232 3688</a> •
+      Facebook: <a href="https://www.facebook.com/sistelcoms" target="_blank" rel="noopener noreferrer">facebook.com/sistelcoms</a> •
+      Correo: <a href="mailto:servicioalcliente@sisinternet.com.mx">servicioalcliente@sisinternet.com.mx</a>
+    </p>
+  </footer>
+
+  <button class="visit-circle" onclick="toggleVisitPopup()" aria-label="Contador de visitas">
+    <strong id="visitCountShort">0</strong>
+    <span>visitas</span>
+  </button>
+  <div class="visit-popup" id="visitPopup">
+    <strong style="color:var(--cyan); display:block; margin-bottom:6px;">● Estadísticas en línea</strong>
+    <p>Visitas totales: <strong id="visitTotal">0</strong></p>
+    <p>Visitas de hoy: <strong id="visitToday">0</strong></p>
+  </div>
+
+  <div class="floating-right">
+    <a class="fab fab-fb" href="https://www.facebook.com/sistelcoms" target="_blank" rel="noopener noreferrer">f <span>Facebook</span></a>
+    <a class="fab fab-wa" href="https://wa.me/529992323688?text=Hola%2C%20necesito%20informaci%C3%B3n%20de%20SIS%20Internet." target="_blank" rel="noopener noreferrer">💬 <span>WhatsApp</span></a>
+  </div>
+
+  <div class="modal-bg" id="planModal" onclick="if(event.target.id==='planModal') closePlan()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePlan()">&times;</button>
+      <span class="plan-tag" id="mTag"></span>
+      <h3 id="mTitle" style="font-family:'Montserrat',sans-serif; font-size:1.45rem;"></h3>
+      <div id="mSpeed" style="font-size:2rem; font-weight:800; color:var(--cyan); margin:6px 0;"></div>
+      <div id="mPrice" style="background:rgba(255,255,255,0.08); padding:12px; border-radius:12px; margin:12px 0; line-height:1.65; font-size:0.92rem;"></div>
+      <ul id="mList" style="list-style:none; margin-bottom:18px; line-height:1.7; font-size:0.9rem; color:#e2e8f0;"></ul>
+      <a id="mWa" class="btn btn-wa" style="width:100%;" target="_blank" rel="noopener">Solicitar por WhatsApp</a>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const INITIAL_GREETING = `¡Hola! 👋 Para proceder con la programación de su instalación y generar su folio en el sistema, por favor compártanos los siguientes datos:
+
+👤 Nombre completo:
+📍 Dirección: (Calle, número, colonia y CP)
+🏘️ Ciudad:
+📞 Teléfono:
+📧 Correo electrónico:
+
+Una vez recibida la información, su alta quedará lista en un máximo de 72 horas. ⏳ En ese momento le haremos llegar su número de folio para el seguimiento de su servicio.
+
+🔒 Aviso de Privacidad: Sus datos personales serán tratados de forma estrictamente confidencial y se utilizarán exclusivamente para la gestión de su servicio y atención al cliente.`;
+
+    const plans = {
+      home: { tag: 'Residencial', title: 'Plan Home', speed: '10 MB', price: 'Pronto pago: $250.00 MXN/mes<br>Precio de lista: $301.00 MXN/mes<br>Instalación: $700.00 MXN (mástil menor a 6 m)', list: ['✔ Ideal para uso básico y redes sociales', '✔ Atención local directa', '✔ Sujeto a línea de vista'] },
+      family: { tag: 'Más solicitado', title: 'Plan Family', speed: '20 MB', price: 'Pronto pago: $310.00 MXN/mes<br>Precio de lista: $361.00 MXN/mes<br>Instalación: $700.00 MXN (mástil menor a 6 m)', list: ['✔ Ideal para varios dispositivos en casa', '✔ Estabilidad en horario pico', '✔ Soporte por WhatsApp'] },
+      gamer: { tag: 'Alta demanda', title: 'Plan Gamer', speed: 'Hasta 30 MB', price: 'Mensualidad: $421.00 MXN/mes<br>(Sin descuento por pronto pago)<br>Instalación: $700.00 MXN (mástil menor a 6 m)', list: ['✔ Gaming, streaming HD y descargas', '✔ Enlace optimizado para baja latencia', '✔ Sujeto a cobertura técnica'] },
+      premium: { tag: 'Máxima velocidad', title: 'Plan Premium', speed: 'Hasta 50 MB', price: 'Mensualidad: $472.00 MXN/mes<br>(Sin descuento por pronto pago)<br>Instalación: $700.00 MXN (mástil menor a 6 m)', list: ['✔ Múltiples pantallas y home office', '✔ Alta capacidad residencial', '✔ Sujeto a cobertura técnica'] },
+      v30: { tag: 'Negocios', title: 'V30 Asimétrico', speed: '30 Mbps', price: 'Mensualidad: $421.00 MXN/mes<br>Instalación: $700.00 MXN (mástil menor a 6 m)', list: ['✔ Comercios y oficinas pequeñas', '✔ Atención local directa'] },
+      emp100: { tag: 'Empresarial', title: 'Enlace 100 Mbps', speed: '100 Mbps', price: 'Mensualidad: $3,999.00 MXN + IVA<br>Instalación según estudio técnico', list: ['✔ Alta capacidad empresarial', '✔ Facturación disponible'] },
+      ded200: { tag: 'Dedicado', title: 'Enlace 200 Mbps', speed: '200 Mbps', price: 'Mensualidad: $9,278.00 MXN + IVA<br>Instalación según ingeniería', list: ['✔ Ancho de banda dedicado', '✔ Atención prioritaria'] }
+    };
+
+    const zones = [
+      { name: 'Ciudad Caucel', coords: [20.9965, -89.6980], color: '#22d3ee' },
+      { name: 'Faisanes de Opichén', coords: [20.9460, -89.6790], color: '#facc15' },
+      { name: 'Solana', coords: [20.9400, -89.6690], color: '#34d399' },
+      { name: 'Paseos de Mérida', coords: [20.9355, -89.6635], color: '#fb923c' },
+      { name: 'Gran Santa Cruz Palomeque', coords: [20.9165, -89.6330], color: '#f472b6' },
+      { name: 'Palomeque (Zona completa)', coords: [20.9130, -89.6260], color: '#a78bfa' },
+      { name: 'Cielo Alto Dzoyolá', coords: [20.9585, -89.5280], color: '#60a5fa' },
+      { name: 'Mulchechén', coords: [20.9340, -89.5850], color: '#4ade80' },
+      { name: 'Fracc. Las Palmas Kanasín', coords: [20.9395, -89.5565], color: '#f87171' },
+      { name: 'Fracc. Girasoles / Edificios del Bienestar', coords: [20.9275, -89.5665], color: '#fbbf24' },
+      { name: 'Fracc. Eco Cruz', coords: [20.9215, -89.5750], color: '#2dd4bf' }
+    ];
+
+    function toggleSidebar() {
+      document.getElementById('flashSidebar').classList.toggle('open');
+      document.getElementById('sidebarBackdrop').classList.toggle('show');
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('flashSidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'coverageView') setTimeout(initMap, 120);
+    }
+
+    function goSection(viewId, anchorId) {
+      switchView(viewId);
+      setTimeout(() => {
+        const el = document.getElementById(anchorId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+
+    function pointMich(key) {
+      const p = plans[key];
+      if (p) document.getElementById('michText').textContent = `¡Te señalo ${p.title} (${p.speed})! Toca el recuadro para ver el precio y pedirlo por WhatsApp.`;
+    }
+
+    function openPlan(key) {
+      const p = plans[key];
+      if (!p) return;
+      document.getElementById('mTag').textContent = p.tag;
+      document.getElementById('mTitle').textContent = p.title;
+      document.getElementById('mSpeed').textContent = p.speed;
+      document.getElementById('mPrice').innerHTML = p.price;
+      document.getElementById('mList').innerHTML = p.list.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('mWa').href = `https://wa.me/529992323688?text=${encodeURIComponent('Hola, me interesa contratar el ' + p.title + ' (' + p.speed + ').')}`;
+      document.getElementById('planModal').classList.add('active');
+    }
+
+    function closePlan() { document.getElementById('planModal').classList.remove('active'); }
+
+    function togglePass() {
+      const input = document.getElementById('whPass');
+      const btn = document.querySelector('.toggle-pass');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      btn.textContent = input.type === 'password' ? 'Mostrar' : 'Ocultar';
+    }
+
+    function handleWispHub(e) {
+      e.preventDefault();
+      const user = document.getElementById('whUser').value.trim();
+      if (navigator.clipboard && user) navigator.clipboard.writeText(user).catch(() => {});
+      document.getElementById('whStatus').textContent = `Usuario "${user}" copiado. Abriendo portal oficial de WispHub...`;
+      setTimeout(() => window.open('https://clientes.wisphub.net/', '_blank', 'noopener'), 800);
+    }
+
+    const chatHistory = [];
+    const chatMessages = document.getElementById('chatMessages');
+
+    function addBubble(role, text) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    addBubble('assistant', INITIAL_GREETING);
+    chatHistory.push({ role: 'assistant', text: INITIAL_GREETING });
+
+    function sendQuick(text) {
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit({ preventDefault: () => {} });
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addBubble('user', text);
+      chatHistory.push({ role: 'user', text });
+
+      const sendBtn = document.getElementById('chatSendBtn');
+      sendBtn.disabled = true;
+      sendBtn.textContent = '...';
+
+      try {
+        const res = await fetch('/.netlify/functions/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        const data = await res.json();
+        const reply = data.reply || 'Por el momento no pude responder. Presiona "Enviar solicitud por WhatsApp" para atenderte directo en el 999 232 3688.';
+        addBubble('assistant', reply);
+        chatHistory.push({ role: 'assistant', text: reply });
+      } catch {
+        const fallback = 'No se pudo conectar con el servidor de IA en este momento. Tus datos ya quedaron registrados: presiona "Enviar solicitud por WhatsApp" para enviarlos al 999 232 3688.';
+        addBubble('assistant', fallback);
+        chatHistory.push({ role: 'assistant', text: fallback });
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Enviar';
+      }
+    }
+
+    function sendLogToWhatsApp() {
+      const log = chatHistory.map(m => `${m.role === 'user' ? 'Cliente' : 'Asistente SIS'}: ${m.text}`).join('\n\n');
+      window.open(`https://wa.me/529992323688?text=${encodeURIComponent('Solicitud desde sisinternet.com.mx:\n\n' + log)}`, '_blank', 'noopener');
+    }
+
+    let mapInstance = null;
+    function initMap() {
+      if (mapInstance) { mapInstance.invalidateSize(); return; }
+      mapInstance = L.map('coverageMap').setView([20.948, -89.605], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapInstance);
+
+      const list = document.getElementById('zoneList');
+      list.innerHTML = '';
+      zones.forEach(z => {
+        L.circle(z.coords, { color: z.color, fillColor: z.color, fillOpacity: 0.32, radius: 1300 })
+          .addTo(mapInstance)
+          .bindPopup(`<strong>${z.name}</strong><br>Zona con cobertura SiS`);
+        const btn = document.createElement('div');
+        btn.className = 'zone-pill';
+        btn.innerHTML = `<span class="zone-dot" style="background:${z.color}"></span><span>${z.name}</span>`;
+        btn.onclick = () => mapInstance.setView(z.coords, 14);
+        list.appendChild(btn);
+      });
+    }
+
+    (function initCounter() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let total = parseInt(localStorage.getItem('sis_visits_total') || '1248', 10) + 1;
+      let savedDay = localStorage.getItem('sis_visits_day');
+      let today = parseInt(localStorage.getItem('sis_visits_today') || '0', 10);
+      today = savedDay === todayKey ? today + 1 : 1;
+      localStorage.setItem('sis_visits_total', total);
+      localStorage.setItem('sis_visits_day', todayKey);
+      localStorage.setItem('sis_visits_today', today);
+      document.getElementById('visitCountShort').textContent = total.toLocaleString('es-MX');
+      document.getElementById('visitTotal').textContent = total.toLocaleString('es-MX');
+      document.getElementById('visitToday').textContent = today.toLocaleString('es-MX');
+    })();
+
+    function toggleVisitPopup() {
+      document.getElementById('visitPopup').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
