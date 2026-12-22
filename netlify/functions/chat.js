@@ -3,66 +3,78 @@ export async function handler(event) {
     return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
   }
 
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ reply: "Falta configurar GEMINI_API_KEY en Netlify." })
+    };
+  }
+
   try {
-    const { message, history = [] } = JSON.parse(event.body || "{}");
-    if (!message || typeof message !== "string") {
-      return { statusCode: 400, body: JSON.stringify({ error: "Mensaje vacío" }) };
+    const body = JSON.parse(event.body || "{}");
+    const rawMessages = Array.isArray(body.messages) ? body.messages : [];
+
+    const contents = rawMessages
+      .map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: String(m.text ?? m.content ?? "").trim() }]
+      }))
+      .filter((m) => m.parts[0].text.length > 0);
+
+    if (contents.length === 0 && body.message) {
+      contents.push({ role: "user", parts: [{ text: String(body.message).trim() }] });
     }
 
-    const systemInstruction = `
-Eres el asistente de SIS Internet (Soluciones Inalámbricas del Sureste) en Mérida, Yucatán.
-Responde de forma breve y clara sobre planes, cobertura y políticas.
-Para levantar una solicitud de instalación, pide: nombre completo, teléfono, colonia/ubicación y plan deseado.
-Al final de tu respuesta, agrega SIEMPRE una sola línea JSON exacta con este formato (sin markdown):
-LEAD_STATE: {"ready":false,"nombre":"","telefono":"","colonia":"","plan":"","notas":""}
-Pon "ready": true solo cuando el usuario ya haya dado nombre, teléfono, colonia y plan.
-`.trim();
-
-    const contents = [
-      ...history.map((m) => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: String(m.content || "") }]
-      })),
-      { role: "user", parts: [{ text: message }] }
-    ];
+    if (contents.length === 0) {
+      return {
+        statusCode: 400,
+        body: JSON.stringify({ reply: "Escribe tu consulta o datos de instalación para continuar." })
+      };
+    }
 
     const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const resp = await fetch(url, {
+    const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
+        systemInstruction: {
+          parts: [{
+            text: "Eres el asistente de SIS Internet (Soluciones Inalámbricas del Sureste) en Mérida y Kanasín. Responde en español, breve y claro. Si piden alta o instalación, solicita nombre completo, dirección con CP, ciudad, teléfono y correo."
+          }]
+        },
         contents
       })
     });
 
-    const data = await resp.json();
-    const rawText =
-      data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+    const data = await response.json().catch(() => ({}));
+    const reply = data?.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text || "")
+      .join("")
+      .trim();
 
-    let lead = { ready: false, nombre: "", telefono: "", colonia: "", plan: "", notas: "" };
-    let reply = rawText;
-
-    const match = rawText.match(/LEAD_STATE:\s*(\{.*\})\s*$/m);
-    if (match) {
-      reply = rawText.replace(match[0], "").trim();
-      try {
-        lead = { ...lead, ...JSON.parse(match[1]) };
-      } catch (_) {}
+    if (!response.ok || !reply) {
+      return {
+        statusCode: 502,
+        body: JSON.stringify({
+          reply: "No se pudo generar respuesta de IA en este momento. Usa 'Enviar solicitud por correo' o WhatsApp (999 232 3688)."
+        })
+      };
     }
 
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply, lead })
+      body: JSON.stringify({ reply })
     };
-  } catch (err) {
+  } catch {
     return {
       statusCode: 500,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: "Error en el asistente" })
+      body: JSON.stringify({
+        reply: "Error interno en el chat. Puedes enviar tu solicitud por correo o WhatsApp."
+      })
     };
   }
 }
